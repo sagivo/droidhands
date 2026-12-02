@@ -69,6 +69,12 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  /* Off-screen reveal offsets and blurred glows must never widen the page. */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
   ::selection {
     background: rgb(111 102 247 / 0.45);
     color: #fff;
