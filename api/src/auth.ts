@@ -8,6 +8,7 @@
  */
 import { betterAuth } from 'better-auth';
 import { bearer, jwt } from 'better-auth/plugins';
+import { notifySignup } from './notify.js';
 
 /** `aud` of relay tokens: what relays check (docs/PROTOCOL.md §7.3). */
 export const RELAY_AUDIENCE = 'droidhands-relay';
@@ -28,6 +29,12 @@ export interface Env {
   /** Secrets: the Google OAuth client (a "Web application" client in Google Cloud). */
   readonly GOOGLE_CLIENT_ID: string;
   readonly GOOGLE_CLIENT_SECRET: string;
+  /** Optional: the Email Routing `send_email` binding (wrangler.toml). Emails the owner on each signup. */
+  readonly EMAIL?: SendEmail;
+  /** Optional: who gets the signup email. Must be a verified Email Routing destination address. */
+  readonly SIGNUP_NOTIFY_TO?: string;
+  /** Optional: sender, an address on a domain with Email Routing enabled. */
+  readonly SIGNUP_NOTIFY_FROM?: string;
 }
 
 export type Auth = ReturnType<typeof createAuth>;
@@ -64,6 +71,10 @@ export function createAuth(env: Env) {
       ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] },
     },
     databaseHooks: {
+      user: {
+        // Only a first sign-in creates a user. Never let the email delay or fail it.
+        create: { after: async (user) => notifySignup(env, user) },
+      },
       account: {
         // DroidHands only needs to know who signed in: never keep Google's tokens.
         create: { before: async (account) => ({ data: withoutProviderTokens(account) }) },
