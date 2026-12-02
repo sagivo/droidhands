@@ -29,11 +29,11 @@ export interface Env {
   /** Secrets: the Google OAuth client (a "Web application" client in Google Cloud). */
   readonly GOOGLE_CLIENT_ID: string;
   readonly GOOGLE_CLIENT_SECRET: string;
-  /** Optional secret: a Resend API key. With SIGNUP_NOTIFY_TO, it emails the owner on each signup. */
-  readonly RESEND_API_KEY?: string;
-  /** Optional: who gets the signup email. */
+  /** Optional: the Email Routing `send_email` binding (wrangler.toml). Emails the owner on each signup. */
+  readonly EMAIL?: SendEmail;
+  /** Optional: who gets the signup email. Must be a verified Email Routing destination address. */
   readonly SIGNUP_NOTIFY_TO?: string;
-  /** Optional: sender, on a domain verified in Resend. Defaults to Resend's onboarding address. */
+  /** Optional: sender, an address on a domain with Email Routing enabled. */
   readonly SIGNUP_NOTIFY_FROM?: string;
 }
 
