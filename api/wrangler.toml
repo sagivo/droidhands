@@ -25,10 +25,14 @@ migrations_dir = "migrations"
 # Public base URL of this Worker. Google's redirect URI is <this>/api/auth/callback/google, and
 # relays use <this> as the issuer of relay tokens (the relay's ACCOUNTS_URL).
 BETTER_AUTH_URL = "https://api.droidhands.com"
+# Who gets an email on each new signup (sent through Resend; skipped until RESEND_API_KEY is set).
+SIGNUP_NOTIFY_TO = "sagiv4@gmail.com"
+# SIGNUP_NOTIFY_FROM = "DroidHands <noreply@droidhands.com>"   # a domain verified in Resend
 # Secrets (never put them here):
 #   npx wrangler secret put BETTER_AUTH_SECRET     # openssl rand -base64 32
 #   npx wrangler secret put GOOGLE_CLIENT_ID
 #   npx wrangler secret put GOOGLE_CLIENT_SECRET
+#   npx wrangler secret put RESEND_API_KEY         # optional: signup emails
 
 [observability]
 enabled = true
