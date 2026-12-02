@@ -40,4 +40,34 @@ const { title, description } = Astro.props;
     defaults: "2025-11-30",
     person_profiles: "identified_only",
   });
+
+  // Outbound targets worth tracking, matched by URL.
+  const targets: [string, string][] = [
+    ["play.google.com", "google_play"],
+    ["apps.apple.com", "app_store"],
+    ["DroidHands.apk", "apk"],
+    ["/releases", "github_releases"],
+    ["/docs/", "docs"],
+    ["github.com", "github"],
+    ["mailto:", "email"],
+  ];
+
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!a) return;
+    const href = a.href;
+    const hit = targets.find(([needle]) => href.includes(needle));
+    if (!hit) return;
+    const [, target] = hit;
+    const section = a.closest("section[id]")?.id ?? a.closest("header, footer, section")?.tagName.toLowerCase() ?? "page";
+    const props = { target, href, location: section, page: location.pathname, label: a.textContent?.trim() };
+    const download = ["google_play", "app_store", "apk"].includes(target);
+    posthog.capture(download ? "download_click" : "link_click", props);
+  });
+
+  document.querySelectorAll("[data-demo] [role=tab]").forEach((tab) =>
+    tab.addEventListener("click", () =>
+      posthog.capture("demo_tab_click", { tab: tab.textContent?.trim() }),
+    ),
+  );
 </script>
