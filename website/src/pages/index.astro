@@ -1,6 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import AppleMark from "../components/AppleMark.astro";
+import PlayMark from "../components/PlayMark.astro";
+import AndroidMark from "../components/AndroidMark.astro";
 import GitHubMark from "../components/GitHubMark.astro";
 import PhoneMockup from "../components/PhoneMockup.astro";
 import AppAccess from "../components/AppAccess.astro";
@@ -164,9 +167,9 @@ const faqs = [
           </ul>
 
           <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href={PLAY_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-xl hover:shadow-brand-400/40">Google Play</a>
-            <a href={APP_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-xl hover:shadow-brand-400/40">App Store</a>
-            <a href={APK_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-xl hover:shadow-brand-400/40">Download APK</a>
+            <a href={PLAY_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-xl hover:shadow-brand-400/40"><PlayMark class="size-5" />Google Play</a>
+            <a href={APP_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-xl hover:shadow-brand-400/40"><AppleMark class="size-5" />App Store</a>
+            <a href={APK_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-xl hover:shadow-brand-400/40"><AndroidMark class="size-5" />Download APK</a>
             <a
               href={GITHUB_URL}
               class="inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.06] px-7 py-3.5 font-semibold text-white ring-1 ring-white/15 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-white/[0.1] hover:ring-white/25"
@@ -404,9 +407,9 @@ const faqs = [
           <h2 class="font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Give your AI a phone.<br />Keep the keys.</h2>
           <p class="mx-auto mt-5 max-w-xl text-lg text-brand-100">Private, free and open source. Download it, or help us grow with a star.</p>
           <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={PLAY_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 shadow-lg transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-xl">Google Play</a>
-            <a href={APP_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 shadow-lg transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-xl">App Store</a>
-            <a href={APK_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 shadow-lg transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-xl">Download APK</a>
+            <a href={PLAY_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 shadow-lg transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-xl"><PlayMark class="size-5" />Google Play</a>
+            <a href={APP_STORE_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 shadow-lg transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-xl"><AppleMark class="size-5" />App Store</a>
+            <a href={APK_URL} class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 shadow-lg transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-xl"><AndroidMark class="size-5" />Download APK</a>
             <a
               href={GITHUB_URL}
               class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-semibold text-white ring-1 ring-white/30 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-white/15"
